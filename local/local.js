@@ -3,7 +3,7 @@
   'use strict';
   const words = {
     en: {
-      navHome:'Home',navMeasure:'Contech Measure',navExplore:'Explore local',language:'Language',
+      navHome:'Home',navMeasure:'Photo Measure',navExplore:'Explore local',language:'Language',browserTranslateTip:'Need another language? Use your browser’s Translate page feature.',
       eyebrow:'Community discovery · public beta',headline:'Find what matters near you.',
       lead:'Local tradespeople, makers, independent shops, farm shops and neighbourhood initiatives. Search real places using an established map — and help shape what Profito builds next.',
       badgeFree:'Free to explore',badgeOpen:'No account needed',badgePrivate:'No hidden tracking',
@@ -32,7 +32,7 @@
       footerText:'Local people, useful tools, practical ideas.'
     },
     pl: {
-      navHome:'Strona główna',navMeasure:'Miarka',navExplore:'Lokalnie',language:'Język',
+      navHome:'Strona główna',navMeasure:'Miarka',navExplore:'Lokalnie',language:'Język',browserTranslateTip:'Potrzebujesz innego języka? Użyj funkcji tłumaczenia strony w przeglądarce.',
       eyebrow:'Lokalne wyszukiwanie · wersja testowa',headline:'Znajdź to, czego potrzebujesz w okolicy.',
       lead:'Fachowcy, rękodzielnicy, niezależne sklepy, gospodarstwa, lokalne produkty i inicjatywy. Szukaj istniejących miejsc na sprawdzonej mapie i wpływaj na dalszy rozwój Profito.',
       badgeFree:'Bez opłat',badgeOpen:'Bez zakładania konta',badgePrivate:'Bez ukrytego śledzenia',

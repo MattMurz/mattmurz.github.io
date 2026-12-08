@@ -9,6 +9,7 @@
   const en = {
     'Wróć na stronę główną Profito Systems': 'Back to the Profito Systems homepage',
     'Wróć do Profito Systems': 'Back to Profito Systems',
+    "Potrzebujesz innego języka? Użyj funkcji tłumaczenia strony w przeglądarce.": "Need another language? Use your browser's Translate page feature.",
     'Pomiar ze zdjęcia · wersja 2': 'Measure from a photo · version 2',
     'Karta, kartka, cegła w ścianie, płytka albo własny przedmiot: wybierz znany wymiar, wskaż wzorzec i zmierz powierzchnię ze zdjęcia. Pomiar ręczny działa także bez modułu automatycznego.': 'Use a card, sheet of paper, brick, tile or your own known-size object. Mark the reference, then estimate dimensions from a photo. Manual measurement works without automatic detection.',
     'Wybierz wzorzec': 'Choose a reference object',

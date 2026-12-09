@@ -225,7 +225,15 @@
   const parameters = new URLSearchParams(location.search);
   const requested = parameters.get('lang');
   const countries = {GB:'United Kingdom',PL:'Poland',DE:'Germany',FR:'France',ES:'Spain'};
-  const country = Object.hasOwn(countries, parameters.get('country')) ? parameters.get('country') : 'GB';
+  const areas = {GB:'Brentford',PL:'Warszawa',DE:'Berlin',FR:'Paris',ES:'Madrid'};
+  const countryLabels = {en:'Country',pl:'Kraj',de:'Land',fr:'Pays',es:'País'};
+  const zones = { 'Europe/London':'GB','Europe/Warsaw':'PL','Europe/Berlin':'DE','Europe/Busingen':'DE','Europe/Paris':'FR','Europe/Madrid':'ES','Atlantic/Canary':'ES' };
+  const requestedCountry = parameters.get('country');
+  const browserCountry = String(navigator.language || '').split('-').pop().toUpperCase();
+  let zoneCountry;
+  try { zoneCountry = zones[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (error) { /* locale fallback */ }
+  let country = Object.hasOwn(countries, requestedCountry) ? requestedCountry : zoneCountry || (Object.hasOwn(countries, browserCountry) ? browserCountry : 'GB');
+  $('localArea').value = areas[country];
   if (supportedLanguage(requested)) lang = supportedLanguage(requested);
   const searchStatus = $('localSearchStatus');
   const suggestStatus = $('localSuggestStatus');
@@ -234,6 +242,11 @@
     document.documentElement.lang = lang;
     document.title = 'Profito Local — ' + words[lang].headline;
     $('localLanguage').value = lang;
+    $('localCountryLabel').textContent = countryLabels[lang];
+    $('localCountry').value = country;
+    let displayNames;
+    try { displayNames = new Intl.DisplayNames([lang], {type:'region'}); } catch (error) { /* English names remain available */ }
+    for (const option of $('localCountry').options) option.textContent = displayNames ? displayNames.of(option.value) : countries[option.value];
     for (const element of document.querySelectorAll('[data-t]')) {
       const text = words[lang][element.dataset.t];
       if (typeof text === 'string') element.textContent = text;
@@ -255,6 +268,14 @@
     lang = supportedLanguage(event.target.value) || 'en';
     translate();
   });
+  $('localCountry').addEventListener('change', (event) => {
+    if (!Object.hasOwn(countries, event.target.value)) return;
+    const oldArea = areas[country];
+    country = event.target.value;
+    if (!$('localArea').value.trim() || $('localArea').value === oldArea) $('localArea').value = areas[country];
+    mapLink.hidden = true; mapLink.removeAttribute('href');
+    translate();
+  });
   for (const id of ['localArea','localKeyword','localCategory']) {
     $(id).addEventListener('input', () => {
       mapLink.hidden = true;
@@ -272,7 +293,8 @@
       searchStatus.textContent = words[lang].searchInvalid;
       return;
     }
-    const query = [queries[category],keyword,area,countries[country]].filter(Boolean).join(' ');
+    const categoryKey = 'cat' + ({trades:'Trades',farm:'Farm',produce:'Produce',shops:'Shops',repair:'Repair',community:'Community',markets:'Markets'})[category];
+    const query = [lang === 'en' ? queries[category] : words[lang][categoryKey],keyword,area,countries[country]].filter(Boolean).join(' ');
     mapLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
     mapLink.hidden = false;
     searchStatus.textContent = words[lang].searchReady;
@@ -291,6 +313,7 @@
       'Public business/group: '+name,
       'Category: '+words.en['cat'+({trades:'Trades',farm:'Farm',produce:'Produce',shops:'Shops',repair:'Repair',community:'Community',markets:'Markets'})[category]],
       'Public service area: '+area,
+      'Country: '+countries[country],
       'Owner/authorised representative: yes',
       'Please review this suggestion. No account or listing has been created.',
       'Please reply if any other public details are needed.'

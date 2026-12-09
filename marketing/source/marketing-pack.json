@@ -3,7 +3,7 @@
   "brand": "Profito Systems",
   "market": "West London",
   "portfolioUrl": "https://mattmurz.github.io/",
-  "contact": "PHONE_OR_WHATSAPP_REQUIRED",
+  "contact": "profito.systems@gmail.com",
   "servicesPl": [
     "przygotowanie powierzchni",
     "przygotowanie pod malowanie",
@@ -31,7 +31,7 @@
     "Parking / access notes"
   ],
   "connectors": {
-    "githubPages": "verified",
+    "githubPages": "post_rename_verification_required",
     "googleDriveEvidence": "verified",
     "geminiGeneration": "not_configured",
     "jotformIntake": "not_configured",
@@ -43,5 +43,6 @@
     "mode": "dry_run",
     "requiresManualApproval": true,
     "paidCampaignsAllowed": false
-  }
+  },
+  "portfolioVerifiedForPublication": false
 }

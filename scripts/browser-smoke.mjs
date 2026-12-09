@@ -322,7 +322,11 @@ try {
       await page.locator('#sendAreaBtn').click();
       assert.equal(new URL(page.url()).pathname, '/__site/');
       assert.equal(new URL(page.url()).hash, '#planner');
-      assert.equal(Number(await page.locator('#plannerArea').inputValue()), 0.24);
+      assert.equal(Number(new URL(page.url()).searchParams.get('area')), 0.24);
+      await page.waitForLoadState('domcontentloaded');
+      await page.waitForFunction(() => Number(document.getElementById('plannerArea').value) === 0.24);
+      assert.equal(await page.locator('#plannerArea').evaluate(input => input.checkValidity()), true);
+      assert.ok((await page.locator('#quoteWork').inputValue()).includes('0,24'), 'the Polish quote must retain the full measured area');
     }
     console.log('Browser smoke passed: ' + viewport.width + 'px, ' + (viewport.width < 500 ? 'touch' : 'mouse'));
     await page.close();

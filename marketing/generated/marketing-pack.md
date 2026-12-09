@@ -17,9 +17,9 @@ Zakres:
 - prace wykończeniowe
 - patio / driveway / prace zewnętrzne
 
-Portfolio: https://mattmurz.github.io/
+Portfolio: Zdjęcia prac dostępne na życzenie.
 
-Kontakt: PHONE_OR_WHATSAPP_REQUIRED
+Kontakt: profito.systems@gmail.com
 
 ## Gumtree EN
 
@@ -34,9 +34,9 @@ Work examples:
 - practical property work
 - patio / driveway / exterior support
 
-Portfolio: https://mattmurz.github.io/
+Portfolio: Work photos available on request.
 
-Contact: PHONE_OR_WHATSAPP_REQUIRED
+Contact: profito.systems@gmail.com
 
 ## WhatsApp first reply EN
 

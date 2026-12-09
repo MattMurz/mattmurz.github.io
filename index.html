@@ -77,7 +77,7 @@
             </div>
             <div class="input-group">
               <label for="plannerArea" data-i18n="planner_area">Area in m²</label>
-              <input id="plannerArea" type="number" min="0.5" step="0.1" value="8" required>
+              <input id="plannerArea" type="number" min="0.001" step="0.001" value="8" required>
             </div>
           </div>
 
@@ -978,6 +978,7 @@
       const area = Number(document.getElementById('plannerArea').value);
       if (!Number.isFinite(area) || area <= 0) return;
 
+      const displayedArea = new Intl.NumberFormat(localeByLanguage[currentLang] || 'en-GB', { maximumFractionDigits: 3 }).format(area);
       const tierKey = document.querySelector('input[name="tileTier"]:checked').value;
       const tier = tileRanges[tierKey];
       const tierLabel = t(tier.labelKey);
@@ -994,7 +995,7 @@
       const range = money(totalMin) + '–' + money(totalMax);
 
       document.getElementById('plannerEstimateTitle').textContent =
-        formatTranslation('planner_estimate_project', { tier: tierLabel, area: area.toFixed(1) });
+        formatTranslation('planner_estimate_project', { tier: tierLabel, area: displayedArea });
 
       const wasteText = includeWaste ? t('planner_waste_suffix') : '';
       document.getElementById('plannerEstimate').innerHTML =
@@ -1013,7 +1014,7 @@
       }
 
       document.getElementById('quoteWork').value = formatTranslation('planner_brief_text', {
-        area: area.toFixed(1),
+        area: displayedArea,
         tier: tierLabel,
         range
       });
@@ -1049,7 +1050,7 @@
     // Accept only an explicit current Miarka handoff in this navigation.
     const measuredArea = Number(new URLSearchParams(window.location.search).get('area'));
     if (Number.isFinite(measuredArea) && measuredArea > 0) {
-      document.getElementById('plannerArea').value = measuredArea.toFixed(2);
+      document.getElementById('plannerArea').value = measuredArea.toFixed(3);
     }
 
     document.getElementById('tilePlannerForm').requestSubmit();

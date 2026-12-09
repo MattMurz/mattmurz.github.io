@@ -16,7 +16,7 @@
     {"@context":"https://schema.org","@type":"Organization","name":"Profito Systems","url":"https://mattmurz.github.io/","email":"profito.systems@gmail.com"}
   </script>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="/feedback-widget.css">
+  <link rel="stylesheet" href="./feedback-widget.css">
 </head>
 <body>
   <header class="navbar">
@@ -25,9 +25,9 @@
       <a href="#planner" data-i18n="nav_planner">Plan project</a>
       <a href="#services" data-i18n="nav_services">Services</a>
       <a href="#calculator" data-i18n="nav_calculator">Calculator</a>
-      <a href="/miarka/" data-i18n="nav_miarka">Photo Measure</a>
+      <a href="./miarka/" data-i18n="nav_miarka">Photo Measure</a>
       <a href="#suppliers" data-i18n="nav_suppliers">Local suppliers</a>
-      <a id="localHubNav" href="/local/" data-i18n="nav_local">Local hub</a>
+      <a id="localHubNav" href="./local/" data-i18n="nav_local">Local hub</a>
       <a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a>
       <a href="#find-trade" data-i18n="nav_trade">Find a trade</a>
       <a href="#quote" data-i18n="nav_quote">Quote</a>
@@ -105,7 +105,7 @@
             </div>
             <div class="input-group planner-measure">
               <span class="field-label" data-i18n="planner_need_area">Need the area?</span>
-              <a class="btn-secondary" href="/miarka/" data-i18n="planner_measure_photo">Measure from a photo</a>
+              <a class="btn-secondary" href="./miarka/" data-i18n="planner_measure_photo">Measure from a photo</a>
             </div>
           </div>
 
@@ -172,7 +172,7 @@
         <p class="eyebrow" data-i18n="miarka_eyebrow">Browser tool</p>
         <h2 data-i18n="miarka_title">Photo measurement</h2>
         <p data-i18n="miarka_text">Use A4, a standard ID-1 sized card or your own known rectangle as a reference. Miarka corrects perspective locally and can pass the measured area straight into the project planner.</p>
-        <a class="btn-primary" href="/miarka/" data-i18n="miarka_button">Open Photo Measure</a>
+        <a class="btn-primary" href="./miarka/" data-i18n="miarka_button">Open Photo Measure</a>
       </div>
     </section>
 
@@ -208,7 +208,7 @@
         <p class="eyebrow" data-i18n="local_eyebrow">For local people · public beta</p>
         <h2 data-i18n="local_title">Discover nearby makers, services and farm shops</h2>
         <p data-i18n="local_text">Search real places using Google Maps without creating an account. Tell us which local products, craftspeople and community services should be easier to find. This is a preview, not a live business directory.</p>
-        <a id="localHubOpen" class="btn-primary" href="/local/" data-i18n="local_open">Explore Profito Local</a>
+        <a id="localHubOpen" class="btn-primary" href="./local/" data-i18n="local_open">Explore Profito Local</a>
       </div>
     </section>
 
@@ -287,7 +287,7 @@
           <p class="privacy-note" data-i18n="trade_hub_work_note">The providers set eligibility, registration, and any fees. Profito does not register accounts, pay for leads or share your data.</p>
           <a class="btn-secondary" href="#quote" data-i18n="trade_brief">See the project brief format</a>
           <p class="privacy-note" data-i18n="trade_partner_note">Help shape a future local network. Suggestions are voluntary. Profito does not currently verify or list partners, charge referral fees, or take payments.</p>
-          <a id="localPartnerOpen" class="btn-secondary" href="/local/#joinTitle" data-i18n="trade_partner_cta">Suggest your business to Profito Local</a>
+          <a id="localPartnerOpen" class="btn-secondary" href="./local/#joinTitle" data-i18n="trade_partner_cta">Suggest your business to Profito Local</a>
         </div>
       </div>
     </section>
@@ -669,6 +669,8 @@
     }
 
     function detectPreferredLanguage() {
+      const requested = supportedLanguage(new URLSearchParams(window.location.search).get('lang'));
+      if (requested) return requested;
       try {
         const saved = supportedLanguage(localStorage.getItem(languageStorageKey));
         if (saved) return saved;
@@ -713,6 +715,8 @@
     }
 
     function detectPreferredCountry() {
+      const requested = supportedCountry(new URLSearchParams(window.location.search).get('country'));
+      if (requested) return requested;
       try {
         const saved = supportedCountry(localStorage.getItem(countryStorageKey));
         if (saved) return saved;
@@ -767,14 +771,20 @@
         }
       }
       buildSupplierLinks();
+      updateModuleLinks();
+    }
+
+    function updateModuleLinks() {
+      const query = '?lang=' + encodeURIComponent(currentLang) + '&country=' + encodeURIComponent(currentCountry);
+      for (const anchor of document.querySelectorAll('a[href^="./miarka/"]')) anchor.href = './miarka/' + query;
+      for (const id of ['localHubNav','localHubOpen']) { const anchor = document.getElementById(id); if (anchor) anchor.href = './local/' + query; }
+      const partnerLink = document.getElementById('localPartnerOpen');
+      if (partnerLink) partnerLink.href = './local/' + query + '#joinTitle';
     }
 
     function setLanguage(lang, persist = false) {
       currentLang = supportedLanguage(lang) || 'en';
-      const localLang = currentLang === 'pl' ? 'pl' : 'en';
-      for (const id of ['localHubNav','localHubOpen']) { const anchor = document.getElementById(id); if (anchor) anchor.href = '/local/?lang=' + localLang; }
-      const partnerLink = document.getElementById('localPartnerOpen');
-      if (partnerLink) partnerLink.href = '/local/?lang=' + localLang + '#joinTitle';
+      updateModuleLinks();
       document.documentElement.lang = currentLang;
       document.querySelectorAll('[data-i18n]').forEach((element) => {
         const key = element.dataset.i18n;
@@ -1051,6 +1061,6 @@
     document.getElementById('tilePlannerForm').requestSubmit();
   </script>
 
-  <script src="/feedback-widget.js" defer></script>
+  <script src="./feedback-widget.js" defer></script>
 </body>
 </html>

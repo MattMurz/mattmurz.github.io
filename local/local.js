@@ -243,16 +243,22 @@
     document.title = 'Profito Local — ' + words[lang].headline;
     $('localLanguage').value = lang;
     $('localCountryLabel').textContent = countryLabels[lang];
+    document.querySelector('.local-header .logo').setAttribute('aria-label', 'Profito Systems · ' + words[lang].navHome);
+    document.querySelector('.local-header nav').setAttribute('aria-label', words[lang].navExplore);
+    $('localArea').placeholder = areas[country];
+    $('localBusinessArea').placeholder = areas[country];
     $('localCountry').value = country;
     let displayNames;
     try { displayNames = new Intl.DisplayNames([lang], {type:'region'}); } catch (error) { /* English names remain available */ }
     for (const option of $('localCountry').options) option.textContent = displayNames ? displayNames.of(option.value) : countries[option.value];
+    const suggestions = {GB:['Brentford','Ealing','Hounslow','Isleworth','Chiswick','Hanwell','Perivale','Hayes'],PL:['Warszawa','Kraków','Wrocław','Poznań'],DE:['Berlin','Hamburg','München','Köln'],FR:['Paris','Lyon','Marseille','Lille'],ES:['Madrid','Barcelona','Valencia','Sevilla']};
+    $('localAreas').replaceChildren(...suggestions[country].map(value => { const option = document.createElement('option'); option.value = value; return option; }));
     for (const element of document.querySelectorAll('[data-t]')) {
       const text = words[lang][element.dataset.t];
       if (typeof text === 'string') element.textContent = text;
     }
     for (const input of document.querySelectorAll('[data-t-placeholder]')) {
-      input.placeholder = words[lang][input.dataset.tPlaceholder];
+      if (input.id !== 'localBusinessArea') input.placeholder = words[lang][input.dataset.tPlaceholder];
     }
     if (mapLink.hidden) searchStatus.textContent = words[lang].searchHint;
     else searchStatus.textContent = words[lang].searchReady;

@@ -31,8 +31,7 @@ const required = Array.of(
   'assets/work_151.jpg',
 );
 
-const canonicalDomain = 'mattmurz.github.io';
-const canonicalUrl = 'https://' + canonicalDomain;
+const canonicalUrl = 'https://mattmurz.github.io/profito-systems.github.io';
 if (fs.existsSync(path.join(root, 'CNAME'))) throw new Error('Custom-domain CNAME must not be set while using free GitHub Pages.');
 const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
 if (!robots.includes('Sitemap: ' + canonicalUrl + '/sitemap.xml')) throw new Error('robots.txt sitemap URL differs from canonical domain.');

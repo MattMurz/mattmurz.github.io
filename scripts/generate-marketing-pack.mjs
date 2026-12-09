@@ -17,6 +17,8 @@ if (source.publication.paidCampaignsAllowed !== false) throw new Error('Paid cam
 if (source.connectors.googleAdsPublishing !== 'disabled') throw new Error('Google Ads publishing must remain disabled.');
 
 const list = (items) => items.map((item) => `- ${item}`).join('\n');
+const portfolioPl = source.portfolioVerifiedForPublication === true ? source.portfolioUrl : 'Zdjęcia prac dostępne na życzenie.';
+const portfolioEn = source.portfolioVerifiedForPublication === true ? source.portfolioUrl : 'Work photos available on request.';
 const generated = `# Profito marketing pack — dry run
 
 Status: AWAITING MANUAL APPROVAL
@@ -31,7 +33,7 @@ Zakres:
 
 ${list(source.servicesPl)}
 
-Portfolio: ${source.portfolioUrl}
+Portfolio: ${portfolioPl}
 
 Kontakt: ${source.contact}
 
@@ -43,7 +45,7 @@ Work examples:
 
 ${list(source.servicesEn)}
 
-Portfolio: ${source.portfolioUrl}
+Portfolio: ${portfolioEn}
 
 Contact: ${source.contact}
 

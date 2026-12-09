@@ -4,16 +4,17 @@ This public file is project guidance for Gemini CLI and other coding assistants 
 
 ## Existing product and single release owner
 
-- Profito Systems home: https://mattmurz.github.io/
-- Miarka photo measurement: https://mattmurz.github.io/miarka/
-- Profito Local discovery beta: https://mattmurz.github.io/local/
-- Agent-readable public service guide, when released: https://mattmurz.github.io/agents/
-- This repository, MattMurz/mattmurz.github.io, is the deployable public GitHub Pages site. Do not create a parallel site or deployment workflow.
+- Profito Systems home: https://mattmurz.github.io/profito-systems.github.io/
+- Miarka photo measurement: https://mattmurz.github.io/profito-systems.github.io/miarka/
+- Profito Local discovery beta: https://mattmurz.github.io/profito-systems.github.io/local/
+- Agent-readable public service guide, when released: https://mattmurz.github.io/profito-systems.github.io/agents/
+- This repository, MattMurz/profito-systems.github.io, is the deployable public GitHub Pages site. Do not create a parallel site or deployment workflow.
 - The former Contech organization repository is a separate historical Miarka development source. Its newer production-specific modifications have to be compared rather than blindly overwritten. Never force-sync between repositories.
 
 ## Real capabilities, not implied promises
 
 - Profito describes painting and finishing, repairs, measurement and project scoping. Contact and project enquiry are client-directed. Do not invent prices, availability, credentials, bookings or completed jobs.
+- The home page, Miarka and Profito Local offer EN, PL, DE, FR and ES. The current planner supports tiling estimates using an indicative UK GBP benchmark; changing the country changes local searches, not the pricing model. Do not imply live exchange rates, binding quotes or country-specific labour rates.
 - Miarka estimates dimensions from a photograph and a reference in the same physical plane; it is not a surveying instrument. Preserve camera/photo privacy and user review of estimated measurements.
 - Profito Local prepares visitor-directed Google Maps searches and opt-in email suggestions. It is not an owned or verified live business directory, exchange or booking marketplace.
 - Do not claim that nature or energy monitoring, neighbour-to-neighbour transfers, paid subscriptions, automated matchmaking or real-time listings have been deployed.

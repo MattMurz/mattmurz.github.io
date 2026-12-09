@@ -17,6 +17,12 @@ if (source.publication.paidCampaignsAllowed !== false) throw new Error('Paid cam
 if (source.connectors.googleAdsPublishing !== 'disabled') throw new Error('Google Ads publishing must remain disabled.');
 
 const list = (items) => items.map((item) => `- ${item}`).join('\n');
+const portfolioPl = source.portfolioVerifiedForPublication === true ? source.portfolioUrl : 'Zdjęcia prac dostępne na życzenie.';
+const portfolioEn = source.portfolioVerifiedForPublication === true ? source.portfolioUrl : 'Work photos available on request.';
+const marketingLanguages = ['en','pl','de','fr','es'];
+const extraLanguages = Object.entries(source.additionalLocales || {});
+if (extraLanguages.length !== 3 || !['de','fr','es'].every(language => source.additionalLocales?.[language]?.services?.length === source.servicesEn.length)) throw new Error('Missing multilingual marketing source.');
+const additionalOffers = extraLanguages.map(([language, locale]) => '## Local services ' + language.toUpperCase() + '\n\n' + locale.intro + ' — ' + source.market + '.\n\n' + locale.servicesLabel + ':\n\n' + list(locale.services) + '\n\nPortfolio: ' + (source.portfolioVerifiedForPublication === true ? source.portfolioUrl : locale.portfolioFallback) + '\n\n' + locale.contactLabel + ': ' + source.contact).join('\n\n');
 const generated = `# Profito marketing pack — dry run
 
 Status: AWAITING MANUAL APPROVAL
@@ -31,7 +37,7 @@ Zakres:
 
 ${list(source.servicesPl)}
 
-Portfolio: ${source.portfolioUrl}
+Portfolio: ${portfolioPl}
 
 Kontakt: ${source.contact}
 
@@ -43,9 +49,11 @@ Work examples:
 
 ${list(source.servicesEn)}
 
-Portfolio: ${source.portfolioUrl}
+Portfolio: ${portfolioEn}
 
 Contact: ${source.contact}
+
+${additionalOffers}
 
 ## WhatsApp first reply EN
 
@@ -70,6 +78,7 @@ const manifest = `${JSON.stringify({
   publicationMode: source.publication.mode,
   paidCampaignsAllowed: source.publication.paidCampaignsAllowed,
   connectors: source.connectors,
+  marketingLanguages,
   generatedFiles: ['marketing/generated/marketing-pack.md'],
 }, null, 2)}\n`;
 

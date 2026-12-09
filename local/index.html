@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="yes">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
   <title>Profito Local — Find people and services near you</title>
   <meta name="description" content="Explore local trades, farmers, shops, produce, repair services and community groups using Google Maps. Suggest an idea or a future business listing.">
-  <link rel="canonical" href="https://mattmurz.github.io/local/">
+  <link rel="canonical" href="https://mattmurz.github.io/profito-systems.github.io/local/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Profito Systems">
   <meta property="og:title" content="Profito Local — Your community, your ideas">
-  <meta property="og:url" content="https://mattmurz.github.io/local/">
+  <meta property="og:url" content="https://mattmurz.github.io/profito-systems.github.io/local/">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="/feedback-widget.css">
+  <link rel="stylesheet" href="../feedback-widget.css">
 </head>
 <body>
   <header class="local-header">
-    <a class="logo" href="/" aria-label="Profito Systems home">◈ <strong>Profito Systems</strong></a>
+    <a class="logo" href="../" aria-label="Profito Systems home">◈ <strong translate="no">Profito Systems</strong></a>
     <nav aria-label="Product navigation">
-      <a href="/" data-t="navHome">Home</a>
-      <a href="/miarka/" data-t="navMeasure">Contech Measure</a>
+      <a href="../" data-t="navHome">Home</a>
+      <a href="../miarka/" data-t="navMeasure">Photo Measure</a>
       <a href="#local-search" data-t="navExplore">Explore local</a>
     </nav>
     <label class="language-label" for="localLanguage"><span data-t="language">Language</span>
-      <select id="localLanguage" aria-label="Language"><option value="en">English</option><option value="pl">Polski</option></select>
+      <select id="localLanguage" aria-label="Language"><option value="en">English</option><option value="pl">Polski</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option></select>
     </label>
   </header>
 
@@ -32,6 +32,7 @@
       <div class="eyebrow" data-t="eyebrow">Community discovery · public beta</div>
       <h1 data-t="headline">Find what matters near you.</h1>
       <p class="lead" data-t="lead">Local tradespeople, makers, independent shops, farm shops and neighbourhood initiatives. Search real places using an established map — and help shape what Profito builds next.</p>
+      <p class="privacy-note" data-t="browserTranslateTip">Need another language? Use your browser’s Translate page feature.</p>
       <div class="hero-badges"><span data-t="badgeFree">Free to explore</span><span data-t="badgeOpen">No account needed</span><span data-t="badgePrivate">No hidden tracking</span></div>
     </section>
 
@@ -43,6 +44,9 @@
       </div>
       <form id="localSearchForm" novalidate>
         <div class="fields">
+          <label for="localCountry"><span id="localCountryLabel">Country</span>
+            <select id="localCountry"><option value="GB">United Kingdom</option><option value="PL">Poland</option><option value="DE">Germany</option><option value="FR">France</option><option value="ES">Spain</option></select>
+          </label>
           <label for="localCategory"><span data-t="categoryLabel">Category</span>
             <select id="localCategory" required>
               <option value="trades" data-t="catTrades">Builders & trades</option>
@@ -104,8 +108,8 @@
       <p class="small" data-t="safety">Please check businesses independently before buying or hiring. Food sales may require applicable registrations and allergen information; Profito is not taking orders or listing unverified sellers.</p>
     </section>
   </main>
-  <footer><p>Profito Systems · <span data-t="footerText">Local people, useful tools, practical ideas.</span> <a href="/">Home</a></p></footer>
+  <footer><p>Profito Systems · <span data-t="footerText">Local people, useful tools, practical ideas.</span> <a href="../" data-t="navHome">Home</a></p></footer>
   <script src="local.js" defer></script>
-  <script src="/feedback-widget.js" defer></script>
+  <script src="../feedback-widget.js" defer></script>
 </body>
 </html>

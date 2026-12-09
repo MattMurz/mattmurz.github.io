@@ -13,17 +13,15 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
   let requested = decodeURIComponent(url.pathname);
-  if (requested === '/') requested = '/index.html';
   const sitePrefix = '/__site/';
-  // Shared feedback assets are served from the site root on GitHub Pages.
-  // Mirror that route in browser tests rather than returning a false 404.
-  const sharedRootAssets = new Set(['/feedback-widget.js', '/feedback-widget.css']);
-  const filename = production && (requested.startsWith(sitePrefix) || sharedRootAssets.has(requested))
-    ? path.join(root, requested.startsWith(sitePrefix)
-      ? requested.slice(sitePrefix.length) : requested.slice(1))
-    : !production && requested.startsWith('/src/')
-      ? path.join(root, requested)
-      : path.join(siteRoot, requested);
+  // Mount the complete site under a project prefix, exactly like project Pages.
+  // Reject accidental host-root navigation during the production smoke test.
+  if (production && !requested.startsWith(sitePrefix)) {
+    response.writeHead(404); response.end(); return;
+  }
+  if (requested.endsWith('/')) requested += 'index.html';
+  const filename = production ? path.join(root, requested.slice(sitePrefix.length))
+    : requested.startsWith('/src/') ? path.join(root, requested) : path.join(siteRoot, requested);
   if (!filename.startsWith(root + path.sep) || !fs.existsSync(filename) || fs.statSync(filename).isDirectory()) {
     response.writeHead(404); response.end(); return;
   }
@@ -32,6 +30,7 @@ const server = http.createServer((request, response) => {
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const origin = 'http://127.0.0.1:' + server.address().port;
+const miarkaUrl = origin + (production ? '/__site/miarka/' : '/');
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXECUTABLE_PATH
   ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}) });
 const fixture = fs.readFileSync(path.join(siteRoot, 'sample-a4.jpg'));
@@ -64,6 +63,40 @@ try {
     await polishPage.reload();
     assert.equal(await polishPage.locator('html').getAttribute('lang'), 'de', 'manual language choice must survive reload');
     assert.equal(await polishPage.locator('#supplierCountry').inputValue(), 'PL', 'manual country choice must survive reload');
+    await polishPage.locator('#localHubNav').click();
+    assert.equal(new URL(polishPage.url()).pathname, '/__site/local/');
+    assert.equal(new URL(polishPage.url()).searchParams.get('country'), 'PL');
+    assert.equal(await polishPage.locator('html').getAttribute('lang'), 'de');
+    assert.equal(await polishPage.locator('#localLanguage').inputValue(), 'de');
+    assert.equal(await polishPage.locator('#localCountry').inputValue(), 'PL');
+    assert.equal(await polishPage.locator('h1').textContent(), 'Finden Sie, was Sie in Ihrer Nähe brauchen.');
+    for (const language of ['fr','es','pl','en','de']) {
+      await polishPage.locator('#localLanguage').selectOption(language);
+      assert.equal(await polishPage.locator('html').getAttribute('lang'), language);
+    }
+    await polishPage.locator('#localCountry').selectOption('DE');
+    await polishPage.locator('#localArea').fill('Berlin');
+    await polishPage.locator('#localSearchForm button[type="submit"]').click();
+    const mapsUrl = await polishPage.locator('#localMapsLink').getAttribute('href');
+    assert.ok(decodeURIComponent(mapsUrl).includes('Berlin Germany'));
+    await polishPage.locator('a[data-t="navMeasure"]').click();
+    assert.equal(new URL(polishPage.url()).pathname, '/__site/miarka/');
+    await polishPage.locator('#profitoFeedbackOpen').waitFor();
+    assert.equal(await polishPage.locator('html').getAttribute('lang'), 'de');
+    assert.equal(await polishPage.locator('#upload-title').textContent(), 'Foto hinzufügen');
+    await polishPage.locator('#miarkaLanguage').selectOption('fr');
+    assert.equal(await polishPage.locator('#upload-title').textContent(), 'Ajouter une photo');
+    await polishPage.locator('#miarkaLanguage').selectOption('es');
+    assert.equal(await polishPage.locator('#upload-title').textContent(), 'Añadir una foto');
+    assert.ok((await polishPage.evaluate(() => window.miarkaTranslate('Tryb ręczny: pozostało 3 punktów. Powiększ zdjęcie dla dokładności.'))).includes('quedan 3 puntos'));
+    await polishPage.locator('.back-link').click();
+    assert.equal(new URL(polishPage.url()).pathname, '/__site/');
+    assert.equal(await polishPage.locator('html').getAttribute('lang'), 'es');
+    assert.equal(await polishPage.locator('#supplierCountry').inputValue(), 'DE');
+    await polishPage.evaluate(() => localStorage.setItem('profitoMeasuredAreaM2','987.65'));
+    await polishPage.reload();
+    assert.notEqual(await polishPage.locator('#plannerArea').inputValue(), '987.65', 'an old measurement must not prefill a fresh quote');
+    console.log('Five-language and country handoff across project-prefix Home, Local and Miarka passed');
     await polishPage.close();
 
     const frenchPage = await browser.newPage({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport: { width: 390, height: 844 } });
@@ -80,6 +113,34 @@ try {
     assert.equal(await fallbackPage.locator('html').getAttribute('lang'), 'en');
     assert.equal(await fallbackPage.locator('#supplierCountry').inputValue(), 'GB');
     await fallbackPage.close();
+    // Test the actual mobile homepage interaction without opening an email client.
+    const quotePage = await browser.newPage({
+      locale: 'en-GB', timezoneId: 'Europe/London',
+      viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    });
+    quotePage.on('pageerror', (error) => failures.push(error.message));
+    await quotePage.goto(origin + '/__site/index.html');
+    assert.equal(await quotePage.locator('#emailQuote').isVisible(), false, 'email action must start hidden');
+    await quotePage.locator('#quoteName').fill('Ada Example');
+    await quotePage.locator('#quotePhone').fill('+44 20 0000 0000');
+    await quotePage.locator('#quoteArea').fill('TW3');
+    await quotePage.locator('#quoteWork').fill('Bathroom tiling');
+    await quotePage.locator('#quoteForm button[type="submit"]').click();
+    assert.equal(await quotePage.locator('#emailQuote').isVisible(), true, 'email action appears after preparing a summary');
+    await quotePage.locator('#quoteWork').fill('Bathroom tiling and waterproofing');
+    await quotePage.evaluate(() => {
+      document.getElementById('emailQuote').addEventListener('click', (event) => event.preventDefault());
+    });
+    await quotePage.locator('#emailQuote').click();
+    const quoteMailHref = await quotePage.locator('#emailQuote').getAttribute('href');
+    assert.ok(quoteMailHref.startsWith('mailto:profito.systems@gmail.com?subject='), 'email draft must address Profito');
+    const quoteMailBody = decodeURIComponent(quoteMailHref.split('&body=')[1] || '');
+    assert.ok(quoteMailBody.includes('Ada Example'), 'email draft must contain customer-supplied name');
+    assert.ok(quoteMailBody.includes('Bathroom tiling and waterproofing'), 'email draft must use latest form values');
+    assert.equal(await quotePage.locator('#quoteStatus').textContent(),
+      'Review the draft and press Send in your email app. Nothing was sent automatically.');
+    await quotePage.close();
+
     console.log('Homepage language and country detection plus manual overrides passed');
   }
   if (production) {
@@ -87,7 +148,7 @@ try {
     // Verify the new English default and Polish switch independently.
     const englishMiarka = await browser.newPage({ locale: 'en-GB', viewport: { width: 390, height: 844 } });
     englishMiarka.on('pageerror', (error) => failures.push(error.message));
-    await englishMiarka.goto(origin);
+    await englishMiarka.goto(miarkaUrl);
     await englishMiarka.waitForFunction(() => typeof window.miarkaGetLanguage === 'function');
     assert.equal(await englishMiarka.locator('html').getAttribute('lang'), 'en');
     assert.equal(await englishMiarka.locator('#upload-title').textContent(), 'Add a photo');
@@ -107,7 +168,7 @@ try {
     page.on('pageerror', (error) => failures.push(error.message));
     let detectorRequests = 0;
     await page.route('https://docs.opencv.org/**', (route) => { detectorRequests++; return route.abort(); });
-    await page.goto(origin);
+    await page.goto(miarkaUrl);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'horizontal overflow');
     await page.getByText('Własny prostokąt', { exact: true }).click();
     await page.locator('#customLong').fill('300');
@@ -289,6 +350,16 @@ try {
     await page.getByText('Własny prostokąt', { exact: true }).click();
     await calibrate(); await measure();
     assert.equal(await page.locator('#areaResult').textContent(), '0.24 m²');
+    if (production) {
+      await page.locator('#sendAreaBtn').click();
+      assert.equal(new URL(page.url()).pathname, '/__site/');
+      assert.equal(new URL(page.url()).hash, '#planner');
+      assert.equal(Number(new URL(page.url()).searchParams.get('area')), 0.24);
+      await page.waitForLoadState('domcontentloaded');
+      await page.waitForFunction(() => Number(document.getElementById('plannerArea').value) === 0.24);
+      assert.equal(await page.locator('#plannerArea').evaluate(input => input.checkValidity()), true);
+      assert.ok((await page.locator('#quoteWork').inputValue()).includes('0,24'), 'the Polish quote must retain the full measured area');
+    }
     console.log('Browser smoke passed: ' + viewport.width + 'px, ' + (viewport.width < 500 ? 'touch' : 'mouse'));
     await page.close();
   }
@@ -302,7 +373,7 @@ try {
       ? 'globalThis.cv = { aborted: true };'
       : 'globalThis.cv = { imread() {}, Mat() {} };' });
   });
-  await retryPage.goto(origin);
+  await retryPage.goto(miarkaUrl);
   const retryResult = await retryPage.evaluate(async () => {
     let timedOut = false;
     try { await ensureOpenCv(1000); } catch (error) { timedOut = error.message.includes('zbyt długo'); }
@@ -331,7 +402,7 @@ try {
       requests++;
       return route.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(process.env.OPENCV_TEST_SCRIPT) });
     });
-    await page.goto(origin);
+    await page.goto(miarkaUrl);
     assert.equal(requests, 0);
     await page.locator('#sampleBtn').click();
     await page.waitForFunction(() => !document.getElementById('manualCornersBtn').disabled);
@@ -369,7 +440,7 @@ try {
       await gate;
       return route.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(process.env.OPENCV_TEST_SCRIPT) });
     });
-    await racePage.goto(origin);
+    await racePage.goto(miarkaUrl);
     await racePage.locator('#sampleBtn').click();
     await racePage.waitForFunction(() => !document.getElementById('manualCornersBtn').disabled);
     await racePage.locator('#autoDetectBtn').click();

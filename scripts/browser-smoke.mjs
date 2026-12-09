@@ -66,11 +66,37 @@ try {
     await polishPage.locator('#localHubNav').click();
     assert.equal(new URL(polishPage.url()).pathname, '/__site/local/');
     assert.equal(new URL(polishPage.url()).searchParams.get('country'), 'PL');
+    assert.equal(await polishPage.locator('html').getAttribute('lang'), 'de');
+    assert.equal(await polishPage.locator('#localLanguage').inputValue(), 'de');
+    assert.equal(await polishPage.locator('#localCountry').inputValue(), 'PL');
+    assert.equal(await polishPage.locator('h1').textContent(), 'Finden Sie, was Sie in Ihrer Nähe brauchen.');
+    for (const language of ['fr','es','pl','en','de']) {
+      await polishPage.locator('#localLanguage').selectOption(language);
+      assert.equal(await polishPage.locator('html').getAttribute('lang'), language);
+    }
+    await polishPage.locator('#localCountry').selectOption('DE');
+    await polishPage.locator('#localArea').fill('Berlin');
+    await polishPage.locator('#localSearchForm button[type="submit"]').click();
+    const mapsUrl = await polishPage.locator('#localMapsLink').getAttribute('href');
+    assert.ok(decodeURIComponent(mapsUrl).includes('Berlin Germany'));
     await polishPage.locator('a[data-t="navMeasure"]').click();
     assert.equal(new URL(polishPage.url()).pathname, '/__site/miarka/');
     await polishPage.locator('#profitoFeedbackOpen').waitFor();
+    assert.equal(await polishPage.locator('html').getAttribute('lang'), 'de');
+    assert.equal(await polishPage.locator('#upload-title').textContent(), 'Foto hinzufügen');
+    await polishPage.locator('#miarkaLanguage').selectOption('fr');
+    assert.equal(await polishPage.locator('#upload-title').textContent(), 'Ajouter une photo');
+    await polishPage.locator('#miarkaLanguage').selectOption('es');
+    assert.equal(await polishPage.locator('#upload-title').textContent(), 'Añadir una foto');
+    assert.ok((await polishPage.evaluate(() => window.miarkaTranslate('Tryb ręczny: pozostało 3 punktów. Powiększ zdjęcie dla dokładności.'))).includes('quedan 3 puntos'));
     await polishPage.locator('.back-link').click();
     assert.equal(new URL(polishPage.url()).pathname, '/__site/');
+    assert.equal(await polishPage.locator('html').getAttribute('lang'), 'es');
+    assert.equal(await polishPage.locator('#supplierCountry').inputValue(), 'DE');
+    await polishPage.evaluate(() => localStorage.setItem('profitoMeasuredAreaM2','987.65'));
+    await polishPage.reload();
+    assert.notEqual(await polishPage.locator('#plannerArea').inputValue(), '987.65', 'an old measurement must not prefill a fresh quote');
+    console.log('Five-language and country handoff across project-prefix Home, Local and Miarka passed');
     await polishPage.close();
 
     const frenchPage = await browser.newPage({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport: { width: 390, height: 844 } });
@@ -292,6 +318,12 @@ try {
     await page.getByText('Własny prostokąt', { exact: true }).click();
     await calibrate(); await measure();
     assert.equal(await page.locator('#areaResult').textContent(), '0.24 m²');
+    if (production) {
+      await page.locator('#sendAreaBtn').click();
+      assert.equal(new URL(page.url()).pathname, '/__site/');
+      assert.equal(new URL(page.url()).hash, '#planner');
+      assert.equal(Number(await page.locator('#plannerArea').inputValue()), 0.24);
+    }
     console.log('Browser smoke passed: ' + viewport.width + 'px, ' + (viewport.width < 500 ? 'touch' : 'mouse'));
     await page.close();
   }

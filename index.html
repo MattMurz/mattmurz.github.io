@@ -1045,15 +1045,9 @@
       window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), '_blank', 'noopener,noreferrer');
     });
 
-    const areaFromUrl = Number(new URLSearchParams(window.location.search).get('area'));
-    let measuredArea = areaFromUrl;
-    if (!Number.isFinite(measuredArea) || measuredArea <= 0) {
-      try {
-        measuredArea = Number(localStorage.getItem('profitoMeasuredAreaM2'));
-      } catch (error) {
-        measuredArea = Number.NaN;
-      }
-    }
+    // A new quote must never silently inherit an older customer's photo measurement.
+    // Accept only an explicit current Miarka handoff in this navigation.
+    const measuredArea = Number(new URLSearchParams(window.location.search).get('area'));
     if (Number.isFinite(measuredArea) && measuredArea > 0) {
       document.getElementById('plannerArea').value = measuredArea.toFixed(2);
     }

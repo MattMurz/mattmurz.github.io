@@ -68,7 +68,10 @@
   };
   const $ = (id) => document.getElementById(id);
   let lang = (navigator.language || 'en').toLowerCase().startsWith('pl') ? 'pl' : 'en';
-  const requested = new URLSearchParams(location.search).get('lang');
+  const parameters = new URLSearchParams(location.search);
+  const requested = parameters.get('lang');
+  const countries = {GB:'United Kingdom',PL:'Poland',DE:'Germany',FR:'France',ES:'Spain'};
+  const country = Object.hasOwn(countries, parameters.get('country')) ? parameters.get('country') : 'GB';
   if (requested === 'en' || requested === 'pl') lang = requested;
   const searchStatus = $('localSearchStatus');
   const suggestStatus = $('localSuggestStatus');
@@ -89,8 +92,10 @@
     else searchStatus.textContent = words[lang].searchReady;
     if (suggestStatus.dataset.state === 'ready') suggestStatus.textContent = words[lang].suggestReady;
     $('localLanguage').setAttribute('aria-label', words[lang].language);
-    for (const link of document.querySelectorAll('a[href="/"],a[href="/miarka/"]')) {
-      if (link.getAttribute('href') === '/miarka/') link.href = '/miarka/?lang=' + lang;
+    const query = '?lang=' + encodeURIComponent(lang) + '&country=' + encodeURIComponent(country);
+    for (const link of document.querySelectorAll('a[href^="../"]')) {
+      if (link.getAttribute('href').startsWith('../miarka/')) link.href = '../miarka/' + query;
+      else if (/^\.\.\/(?:\?|$)/.test(link.getAttribute('href'))) link.href = '../' + query;
     }
   }
   $('localLanguage').addEventListener('change', (event) => {
@@ -114,7 +119,7 @@
       searchStatus.textContent = words[lang].searchInvalid;
       return;
     }
-    const query = [queries[category],keyword,area,'United Kingdom'].filter(Boolean).join(' ');
+    const query = [queries[category],keyword,area,countries[country]].filter(Boolean).join(' ');
     mapLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
     mapLink.hidden = false;
     searchStatus.textContent = words[lang].searchReady;

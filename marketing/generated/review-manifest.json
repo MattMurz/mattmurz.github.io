@@ -4,7 +4,7 @@
   "publicationMode": "dry_run",
   "paidCampaignsAllowed": false,
   "connectors": {
-    "githubPages": "verified",
+    "githubPages": "post_rename_verification_required",
     "googleDriveEvidence": "verified",
     "geminiGeneration": "not_configured",
     "jotformIntake": "not_configured",
@@ -12,6 +12,13 @@
     "telegramApproval": "historically_verified_rebuild_required",
     "googleAdsPublishing": "disabled"
   },
+  "marketingLanguages": [
+    "en",
+    "pl",
+    "de",
+    "fr",
+    "es"
+  ],
   "generatedFiles": [
     "marketing/generated/marketing-pack.md"
   ]

@@ -68,9 +68,9 @@ for (const htmlPath of Array.of('index.html', 'miarka/index.html', 'local/index.
   for (const reference of references) {
     if (/^(?:https?:|data:|mailto:|tel:|#)/.test(reference)) continue;
     const cleanReference = reference.split(/[?#]/, 1)[0];
-    let target = cleanReference.startsWith('/')
-      ? path.join(root, cleanReference.slice(1))
-      : path.resolve(path.dirname(absoluteHtmlPath), cleanReference);
+    if (cleanReference.startsWith('/')) throw new Error(`${htmlPath} uses a host-root link incompatible with project Pages: ${reference}`);
+    let target = path.resolve(path.dirname(absoluteHtmlPath), cleanReference);
+    if (target !== root && !target.startsWith(root + path.sep)) throw new Error(`${htmlPath} link escapes site root: ${reference}`);
     if (cleanReference.endsWith('/')) target = path.join(target, 'index.html');
     if (!fs.existsSync(target)) throw new Error(`${htmlPath} references missing file: ${reference}`);
   }

@@ -3,7 +3,7 @@
   "brand": "Profito Systems",
   "market": "West London",
   "portfolioUrl": "https://mattmurz.github.io/",
-  "contact": "PHONE_OR_WHATSAPP_REQUIRED",
+  "contact": "profito.systems@gmail.com",
   "servicesPl": [
     "przygotowanie powierzchni",
     "przygotowanie pod malowanie",
@@ -31,7 +31,7 @@
     "Parking / access notes"
   ],
   "connectors": {
-    "githubPages": "verified",
+    "githubPages": "post_rename_verification_required",
     "googleDriveEvidence": "verified",
     "geminiGeneration": "not_configured",
     "jotformIntake": "not_configured",
@@ -43,5 +43,50 @@
     "mode": "dry_run",
     "requiresManualApproval": true,
     "paidCampaignsAllowed": false
+  },
+  "portfolioVerifiedForPublication": false,
+  "additionalLocales": {
+    "de": {
+      "intro": "Renovierung, Ausbau, Nachbesserungen und kleinere Reparaturen",
+      "servicesLabel": "Leistungen",
+      "services": [
+        "Oberflächenvorbereitung",
+        "Vorbereitung für Malerarbeiten",
+        "Nachbesserungen",
+        "kleinere Reparaturen",
+        "praktische Arbeiten an Immobilien",
+        "Unterstützung bei Terrassen, Einfahrten und Außenarbeiten"
+      ],
+      "portfolioFallback": "Fotos bisheriger Arbeiten auf Anfrage.",
+      "contactLabel": "Kontakt"
+    },
+    "fr": {
+      "intro": "Rénovation, finitions, retouches et petits travaux",
+      "servicesLabel": "Prestations",
+      "services": [
+        "préparation des surfaces",
+        "préparation avant peinture",
+        "retouches et corrections de finition",
+        "petites réparations",
+        "travaux pratiques dans les logements",
+        "aide aux travaux de terrasse, d’allée et d’extérieur"
+      ],
+      "portfolioFallback": "Photos de réalisations sur demande.",
+      "contactLabel": "Contact"
+    },
+    "es": {
+      "intro": "Reformas, acabados, retoques y pequeñas reparaciones",
+      "servicesLabel": "Servicios",
+      "services": [
+        "preparación de superficies",
+        "preparación para pintura",
+        "retoques y correcciones de acabado",
+        "pequeñas reparaciones",
+        "trabajos prácticos en viviendas",
+        "ayuda en trabajos de patios, entradas y exteriores"
+      ],
+      "portfolioFallback": "Fotos de trabajos disponibles a petición.",
+      "contactLabel": "Contacto"
+    }
   }
 }

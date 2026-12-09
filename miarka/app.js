@@ -752,7 +752,9 @@ sendAreaBtn.addEventListener('click', () => {
   } catch (error) {
     console.warn(error);
   }
-  window.location.href = '/?area=' + encodeURIComponent(area.toFixed(3)) + '#planner';
+  const language = typeof window.miarkaGetLanguage === 'function' ? window.miarkaGetLanguage() : 'pl';
+  const country = new URLSearchParams(window.location.search).get('country') || '';
+  window.location.href = '../?area=' + encodeURIComponent(area.toFixed(3)) + '&lang=' + encodeURIComponent(language) + (country ? '&country=' + encodeURIComponent(country) : '') + '#planner';
 });
 
 updateReferenceUi();

@@ -17,9 +17,9 @@ Zakres:
 - prace wykończeniowe
 - patio / driveway / prace zewnętrzne
 
-Portfolio: https://mattmurz.github.io/
+Portfolio: Zdjęcia prac dostępne na życzenie.
 
-Kontakt: PHONE_OR_WHATSAPP_REQUIRED
+Kontakt: profito.systems@gmail.com
 
 ## Gumtree EN
 
@@ -34,9 +34,60 @@ Work examples:
 - practical property work
 - patio / driveway / exterior support
 
-Portfolio: https://mattmurz.github.io/
+Portfolio: Work photos available on request.
 
-Contact: PHONE_OR_WHATSAPP_REQUIRED
+Contact: profito.systems@gmail.com
+
+## Local services DE
+
+Renovierung, Ausbau, Nachbesserungen und kleinere Reparaturen — West London.
+
+Leistungen:
+
+- Oberflächenvorbereitung
+- Vorbereitung für Malerarbeiten
+- Nachbesserungen
+- kleinere Reparaturen
+- praktische Arbeiten an Immobilien
+- Unterstützung bei Terrassen, Einfahrten und Außenarbeiten
+
+Portfolio: Fotos bisheriger Arbeiten auf Anfrage.
+
+Kontakt: profito.systems@gmail.com
+
+## Local services FR
+
+Rénovation, finitions, retouches et petits travaux — West London.
+
+Prestations:
+
+- préparation des surfaces
+- préparation avant peinture
+- retouches et corrections de finition
+- petites réparations
+- travaux pratiques dans les logements
+- aide aux travaux de terrasse, d’allée et d’extérieur
+
+Portfolio: Photos de réalisations sur demande.
+
+Contact: profito.systems@gmail.com
+
+## Local services ES
+
+Reformas, acabados, retoques y pequeñas reparaciones — West London.
+
+Servicios:
+
+- preparación de superficies
+- preparación para pintura
+- retoques y correcciones de acabado
+- pequeñas reparaciones
+- trabajos prácticos en viviendas
+- ayuda en trabajos de patios, entradas y exteriores
+
+Portfolio: Fotos de trabajos disponibles a petición.
+
+Contacto: profito.systems@gmail.com
 
 ## WhatsApp first reply EN
 

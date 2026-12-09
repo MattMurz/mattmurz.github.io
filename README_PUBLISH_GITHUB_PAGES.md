@@ -1,24 +1,26 @@
 # PROFITO SYSTEMS — public website and address register
 
-Status: ACTIVE PUBLIC SITE; brand confirmed; future public domain pending verification.
-Updated: 2026-12-08. This file supersedes the historical "MattMurz Works" local-draft publishing note; that old content remains recoverable from Git history.
+Status: BRAND CONFIRMED; post-rename Pages host verification pending.
+Updated: 2026-12-09. This file supersedes the historical "MattMurz Works" local-draft publishing note; that old content remains recoverable from Git history.
 
 ## Brand and identities
 
 - Public business and website name: **PROFITO SYSTEMS**.
 - Business contact: **profito.systems@gmail.com**.
 - Earlier agreed free website URL: **https://profito-systems.github.io/**. This was tied to the former organizational publishing arrangement and must NOT be described as a verified, currently working website URL.
-- Currently publishing website URL: **https://mattmurz.github.io/**. This is a technical GitHub Pages hostname, NOT the intended business name.
+- Last verified publishing website URL (8 December 2026, before repository rename): **https://mattmurz.github.io/**. The current public host must be verified after the rename. This is not the intended business name.
 - Planned custom public domain: **profito.systems**. Naming has been agreed, but domain registration, ownership, DNS, and live HTTPS reachability have NOT been verified. Do not assume it is currently usable.
 - A future .com address is NOT an approved near-term migration.
 - Final repository owner/layout for the full ecosystem is NOT YET DECIDED.
 
 ## Current public release
 
-- GitHub source of the published site: `MattMurz/mattmurz.github.io`, `main`.
-- Public routes: `/`, `/miarka/`, `/local/`.
+- Current canonical code repository: `MattMurz/profito-systems.github.io`, `main`, repository ID 1228192552. The owner renamed the same repository on 9 December 2026; no new organization or repository is needed.
+- Public routes relative to the verified publishing base: `./`, `./miarka/`, `./local/`. Internal navigation and shared assets must also work under a project Pages path.
+- Built-in languages for Home, Photo Measure, Profito Local and feedback: EN, PL, DE, FR, ES. Other languages may use the browser translation feature. Language and supported country selections are passed between modules; no external translation service or automatic upload of photos is required.
+- A quote accepts only a fresh explicit area handoff from Miarka; it must not silently restore a previous customer's measurement.
 - Use the existing GitHub Actions **Check Profito site** and **Deploy Profito to GitHub Pages** pipelines.
-- Canonical links, sitemap, robots and marketing source intentionally point to the *actually publishing* GitHub Pages hostname until a replacement has proved live. Do NOT pre-emptively change them to an unverified address.
+- Canonical links, sitemap, robots and the stored marketing source retain the last verified address until a current publishing URL has been proved. Generated marketing offers omit unverified portfolio links; do not print a new QR or promote an unverified address.
 - Keep both inquiry forms client-initiated and preserve data privacy. Do not expose TRIADA / FIFTH WORLD / NERVUS, MT5, private Google Drive files, tokens, or customer photos in public deploys.
 
 ## Printed QR, links and redirects — safety gate

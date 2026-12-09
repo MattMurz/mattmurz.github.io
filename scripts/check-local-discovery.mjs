@@ -8,8 +8,8 @@ const home=fs.readFileSync('index.html','utf8');
 const sitemap=fs.readFileSync('sitemap.xml','utf8');
 new vm.Script(app,{filename:'local/local.js'});
 assert.match(page,/rel="canonical" href="https:\/\/mattmurz\.github\.io\/local\/"/);
-assert.match(page,/href="\/feedback-widget\.css"/);
-assert.match(page,/src="\/feedback-widget\.js" defer/);
+assert.match(page,/href="\.\.\/feedback-widget\.css"/);
+assert.match(page,/src="\.\.\/feedback-widget\.js" defer/);
 assert.match(page,/id="localSearchForm"/);
 assert.match(page,/id="localSuggestForm"/);
 assert.match(page,/id="localAuthorised" type="checkbox" required/);
@@ -22,9 +22,20 @@ assert.ok(!/fetch\s*\(|XMLHttpRequest|sendBeacon|navigator\.geolocation|localSto
 assert.ok(!/api_key|YOUR_API_KEY|AIza[0-9A-Za-z_-]{20}/i.test(page+app));
 assert.ok(page.includes('profito.systems@gmail.com'));
 assert.ok(styles.includes('@media (max-width:740px)'));
-assert.match(home,/id="localHubNav" href="\/local\/"/);
-assert.match(home,/id="localHubOpen" class="btn-primary" href="\/local\/"/);
+assert.match(home,/id="localHubNav" href="\.\/local\/"/);
+assert.match(home,/id="localHubOpen" class="btn-primary" href="\.\/local\/"/);
 assert.match(home,/const localCopy =/);
 assert.ok(fs.readFileSync('docs/PROFITO_PUBLIC_MODULE_OWNERSHIP_2026-11-15.md','utf8').includes('SOURCE-DRIFT'));
 assert.match(sitemap,/<loc>https:\/\/mattmurz\.github\.io\/local\/<\/loc>/);
-console.log('Profito Local source, privacy, search, navigation and sitemap checks PASS');
+const wordsStart = app.indexOf('  const words = {');
+const wordsEnd = app.indexOf('  const queries =', wordsStart);
+assert.ok(wordsStart >= 0 && wordsEnd > wordsStart);
+const dictionaries = vm.runInNewContext(app.slice(wordsStart, wordsEnd) + '\nwords');
+const englishKeys = Object.keys(dictionaries.en).sort();
+for (const lang of ['en','pl','de','fr','es']) {
+  assert.deepEqual(Object.keys(dictionaries[lang]).sort(), englishKeys);
+  for (const key of englishKeys) assert.ok(dictionaries[lang][key].trim(), lang + ': ' + key);
+  assert.ok(page.includes('value="' + lang + '"'));
+}
+assert.ok(page.includes('id="localCountry"') && app.includes('countries[country]'));
+console.log('Profito Local five-language, country, privacy, navigation and sitemap checks PASS');

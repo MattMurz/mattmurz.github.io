@@ -44,5 +44,49 @@
     "requiresManualApproval": true,
     "paidCampaignsAllowed": false
   },
-  "portfolioVerifiedForPublication": false
+  "portfolioVerifiedForPublication": false,
+  "additionalLocales": {
+    "de": {
+      "intro": "Renovierung, Ausbau, Nachbesserungen und kleinere Reparaturen",
+      "servicesLabel": "Leistungen",
+      "services": [
+        "Oberflächenvorbereitung",
+        "Vorbereitung für Malerarbeiten",
+        "Nachbesserungen",
+        "kleinere Reparaturen",
+        "praktische Arbeiten an Immobilien",
+        "Unterstützung bei Terrassen, Einfahrten und Außenarbeiten"
+      ],
+      "portfolioFallback": "Fotos bisheriger Arbeiten auf Anfrage.",
+      "contactLabel": "Kontakt"
+    },
+    "fr": {
+      "intro": "Rénovation, finitions, retouches et petits travaux",
+      "servicesLabel": "Prestations",
+      "services": [
+        "préparation des surfaces",
+        "préparation avant peinture",
+        "retouches et corrections de finition",
+        "petites réparations",
+        "travaux pratiques dans les logements",
+        "aide aux travaux de terrasse, d’allée et d’extérieur"
+      ],
+      "portfolioFallback": "Photos de réalisations sur demande.",
+      "contactLabel": "Contact"
+    },
+    "es": {
+      "intro": "Reformas, acabados, retoques y pequeñas reparaciones",
+      "servicesLabel": "Servicios",
+      "services": [
+        "preparación de superficies",
+        "preparación para pintura",
+        "retoques y correcciones de acabado",
+        "pequeñas reparaciones",
+        "trabajos prácticos en viviendas",
+        "ayuda en trabajos de patios, entradas y exteriores"
+      ],
+      "portfolioFallback": "Fotos de trabajos disponibles a petición.",
+      "contactLabel": "Contacto"
+    }
+  }
 }

@@ -12,6 +12,13 @@
     "telegramApproval": "historically_verified_rebuild_required",
     "googleAdsPublishing": "disabled"
   },
+  "marketingLanguages": [
+    "en",
+    "pl",
+    "de",
+    "fr",
+    "es"
+  ],
   "generatedFiles": [
     "marketing/generated/marketing-pack.md"
   ]

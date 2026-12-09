@@ -13,17 +13,15 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
   let requested = decodeURIComponent(url.pathname);
-  if (requested === '/') requested = '/index.html';
   const sitePrefix = '/__site/';
-  // Shared feedback assets are served from the site root on GitHub Pages.
-  // Mirror that route in browser tests rather than returning a false 404.
-  const sharedRootAssets = new Set(['/feedback-widget.js', '/feedback-widget.css']);
-  const filename = production && (requested.startsWith(sitePrefix) || sharedRootAssets.has(requested))
-    ? path.join(root, requested.startsWith(sitePrefix)
-      ? requested.slice(sitePrefix.length) : requested.slice(1))
-    : !production && requested.startsWith('/src/')
-      ? path.join(root, requested)
-      : path.join(siteRoot, requested);
+  // Mount the complete site under a project prefix, exactly like project Pages.
+  // Reject accidental host-root navigation during the production smoke test.
+  if (production && !requested.startsWith(sitePrefix)) {
+    response.writeHead(404); response.end(); return;
+  }
+  if (requested.endsWith('/')) requested += 'index.html';
+  const filename = production ? path.join(root, requested.slice(sitePrefix.length))
+    : requested.startsWith('/src/') ? path.join(root, requested) : path.join(siteRoot, requested);
   if (!filename.startsWith(root + path.sep) || !fs.existsSync(filename) || fs.statSync(filename).isDirectory()) {
     response.writeHead(404); response.end(); return;
   }
@@ -32,6 +30,7 @@ const server = http.createServer((request, response) => {
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const origin = 'http://127.0.0.1:' + server.address().port;
+const miarkaUrl = origin + (production ? '/__site/miarka/' : '/');
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXECUTABLE_PATH
   ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}) });
 const fixture = fs.readFileSync(path.join(siteRoot, 'sample-a4.jpg'));
@@ -64,6 +63,14 @@ try {
     await polishPage.reload();
     assert.equal(await polishPage.locator('html').getAttribute('lang'), 'de', 'manual language choice must survive reload');
     assert.equal(await polishPage.locator('#supplierCountry').inputValue(), 'PL', 'manual country choice must survive reload');
+    await polishPage.locator('#localHubNav').click();
+    assert.equal(new URL(polishPage.url()).pathname, '/__site/local/');
+    assert.equal(new URL(polishPage.url()).searchParams.get('country'), 'PL');
+    await polishPage.locator('a[data-t="navMeasure"]').click();
+    assert.equal(new URL(polishPage.url()).pathname, '/__site/miarka/');
+    await polishPage.locator('#profitoFeedbackOpen').waitFor();
+    await polishPage.locator('.back-link').click();
+    assert.equal(new URL(polishPage.url()).pathname, '/__site/');
     await polishPage.close();
 
     const frenchPage = await browser.newPage({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport: { width: 390, height: 844 } });
@@ -115,7 +122,7 @@ try {
     // Verify the new English default and Polish switch independently.
     const englishMiarka = await browser.newPage({ locale: 'en-GB', viewport: { width: 390, height: 844 } });
     englishMiarka.on('pageerror', (error) => failures.push(error.message));
-    await englishMiarka.goto(origin);
+    await englishMiarka.goto(miarkaUrl);
     await englishMiarka.waitForFunction(() => typeof window.miarkaGetLanguage === 'function');
     assert.equal(await englishMiarka.locator('html').getAttribute('lang'), 'en');
     assert.equal(await englishMiarka.locator('#upload-title').textContent(), 'Add a photo');
@@ -135,7 +142,7 @@ try {
     page.on('pageerror', (error) => failures.push(error.message));
     let detectorRequests = 0;
     await page.route('https://docs.opencv.org/**', (route) => { detectorRequests++; return route.abort(); });
-    await page.goto(origin);
+    await page.goto(miarkaUrl);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'horizontal overflow');
     await page.getByText('Własny prostokąt', { exact: true }).click();
     await page.locator('#customLong').fill('300');
@@ -298,7 +305,7 @@ try {
       ? 'globalThis.cv = { aborted: true };'
       : 'globalThis.cv = { imread() {}, Mat() {} };' });
   });
-  await retryPage.goto(origin);
+  await retryPage.goto(miarkaUrl);
   const retryResult = await retryPage.evaluate(async () => {
     let timedOut = false;
     try { await ensureOpenCv(1000); } catch (error) { timedOut = error.message.includes('zbyt długo'); }
@@ -327,7 +334,7 @@ try {
       requests++;
       return route.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(process.env.OPENCV_TEST_SCRIPT) });
     });
-    await page.goto(origin);
+    await page.goto(miarkaUrl);
     assert.equal(requests, 0);
     await page.locator('#sampleBtn').click();
     await page.waitForFunction(() => !document.getElementById('manualCornersBtn').disabled);
@@ -365,7 +372,7 @@ try {
       await gate;
       return route.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(process.env.OPENCV_TEST_SCRIPT) });
     });
-    await racePage.goto(origin);
+    await racePage.goto(miarkaUrl);
     await racePage.locator('#sampleBtn').click();
     await racePage.waitForFunction(() => !document.getElementById('manualCornersBtn').disabled);
     await racePage.locator('#autoDetectBtn').click();

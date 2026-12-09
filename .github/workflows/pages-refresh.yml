@@ -122,3 +122,39 @@ jobs:
           cat deployment-status.json
           echo "Pages deployment did not finish in time."
           exit 1
+
+      - name: Verify published customer routes
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+          EXPECTED_URL: https://mattmurz.github.io/profito-systems.github.io/
+        run: |
+          set -euo pipefail
+          if test "${PAGE_URL}" != "${EXPECTED_URL}"; then
+            echo "Unexpected Pages address: ${PAGE_URL}"
+            exit 1
+          fi
+          verify() {
+            route="$1"
+            marker="$2"
+            output="${RUNNER_TEMP}/profito-public-smoke.html"
+            for attempt in $(seq 1 8); do
+              if status="$(curl --proto '=https' --silent --show-error --max-time 12 --output "${output}" --write-out '%{http_code}' "${PAGE_URL}${route}")" \
+                && test "${status}" = 200 && grep -Fq "${marker}" "${output}"; then
+                echo "PUBLIC_HTTP200 PASS ${PAGE_URL}${route}"
+                return 0
+              fi
+              echo "Public route not ready: ${route:-home}, attempt ${attempt}, HTTP ${status:-unavailable}"
+              sleep 4
+            done
+            return 1
+          }
+          verify '' 'id="quoteForm"'
+          verify '' 'rel="canonical" href="https://mattmurz.github.io/profito-systems.github.io/"'
+          verify 'miarka/' 'id="sendAreaBtn"'
+          verify 'miarka/' 'rel="canonical" href="https://mattmurz.github.io/profito-systems.github.io/miarka/"'
+          verify 'local/' 'id="localSearchForm"'
+          verify 'local/' 'rel="canonical" href="https://mattmurz.github.io/profito-systems.github.io/local/"'
+          verify 'feedback-widget.js' 'profito.systems@gmail.com'
+          verify 'feedback-widget.css' ':focus-visible'
+          verify 'sitemap.xml' '<loc>https://mattmurz.github.io/profito-systems.github.io/miarka/</loc>'
+          echo "PROFITO_PUBLIC_CUSTOMER_ROUTES_PASS"

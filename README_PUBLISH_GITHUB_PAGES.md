@@ -1,6 +1,6 @@
 # PROFITO SYSTEMS — public website and address register
 
-Status: BRAND CONFIRMED; post-rename Pages host verification pending.
+Status: BRAND CONFIRMED; post-rename Pages deployment succeeded. Independent public HTTP gate required.
 Updated: 2026-12-09. This file supersedes the historical "MattMurz Works" local-draft publishing note; that old content remains recoverable from Git history.
 
 ## Brand and identities
@@ -8,7 +8,8 @@ Updated: 2026-12-09. This file supersedes the historical "MattMurz Works" local-
 - Public business and website name: **PROFITO SYSTEMS**.
 - Business contact: **profito.systems@gmail.com**.
 - Earlier agreed free website URL: **https://profito-systems.github.io/**. This was tied to the former organizational publishing arrangement and must NOT be described as a verified, currently working website URL.
-- Last verified publishing website URL (8 December 2026, before repository rename): **https://mattmurz.github.io/**. The current public host must be verified after the rename. This is not the intended business name.
+- Previous publishing URL (before repository rename): **https://mattmurz.github.io/**. It is historical, not the intended business name.
+- Current Pages deployment URL: **https://mattmurz.github.io/profito-systems.github.io/**. GitHub Pages deployment succeeded on 9 December 2026 at 17:11:18 UTC, commit 78e261dec82c741c9e0798ca071e5e6b0d04af02, run 48358410112. The public HTTP verification gate is separate from deployment status.
 - Planned custom public domain: **profito.systems**. Naming has been agreed, but domain registration, ownership, DNS, and live HTTPS reachability have NOT been verified. Do not assume it is currently usable.
 - A future .com address is NOT an approved near-term migration.
 - Final repository owner/layout for the full ecosystem is NOT YET DECIDED.
@@ -20,7 +21,7 @@ Updated: 2026-12-09. This file supersedes the historical "MattMurz Works" local-
 - Built-in languages for Home, Photo Measure, Profito Local and feedback: EN, PL, DE, FR, ES. Other languages may use the browser translation feature. Language and supported country selections are passed between modules; no external translation service or automatic upload of photos is required.
 - A quote accepts only a fresh explicit area handoff from Miarka; it must not silently restore a previous customer's measurement.
 - Use the existing GitHub Actions **Check Profito site** and **Deploy Profito to GitHub Pages** pipelines.
-- Canonical links, sitemap, robots and the stored marketing source retain the last verified address until a current publishing URL has been proved. Generated marketing offers omit unverified portfolio links; do not print a new QR or promote an unverified address.
+- Canonical links, sitemap, robots and the stored marketing source use the URL returned by the successful current Pages deployment. Generated marketing offers still omit the portfolio link until the public HTTP verification gate passes; do not print new QR or publish advertisements without manual approval.
 - Keep both inquiry forms client-initiated and preserve data privacy. Do not expose TRIADA / FIFTH WORLD / NERVUS, MT5, private Google Drive files, tokens, or customer photos in public deploys.
 
 ## Printed QR, links and redirects — safety gate

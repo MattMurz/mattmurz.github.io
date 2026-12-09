@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "brand": "Profito Systems",
   "market": "West London",
-  "portfolioUrl": "https://mattmurz.github.io/",
+  "portfolioUrl": "https://mattmurz.github.io/profito-systems.github.io/",
   "contact": "profito.systems@gmail.com",
   "servicesPl": [
     "przygotowanie powierzchni",
@@ -31,7 +31,7 @@
     "Parking / access notes"
   ],
   "connectors": {
-    "githubPages": "post_rename_verification_required",
+    "githubPages": "deployment_verified",
     "googleDriveEvidence": "verified",
     "geminiGeneration": "not_configured",
     "jotformIntake": "not_configured",

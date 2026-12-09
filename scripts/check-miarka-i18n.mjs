@@ -7,7 +7,7 @@ const strings = fs.readFileSync('miarka/i18n.js','utf8');
 const app = fs.readFileSync('miarka/app.js','utf8');
 assert.equal(html.match(/src="i18n.js" defer/g)?.length, 1);
 assert.ok(html.indexOf('src="app.js"') < html.indexOf('src="i18n.js"'));
-assert.ok(html.includes('href="/feedback-widget.css"') && html.includes('src="/feedback-widget.js"'));
+assert.ok(html.includes('href="../feedback-widget.css"') && html.includes('src="../feedback-widget.js"'));
 for (const token of [
   "Wybierz wzorzec", "Choose a reference object", "Wskaż 4 narożniki ręcznie",
   "Mark 4 corners manually", "Calibration:", "Measurement", "Zgłoś błąd",

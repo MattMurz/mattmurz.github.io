@@ -4,7 +4,7 @@
   "publicationMode": "dry_run",
   "paidCampaignsAllowed": false,
   "connectors": {
-    "githubPages": "deployment_verified",
+    "githubPages": "public_http_verified",
     "googleDriveEvidence": "verified",
     "geminiGeneration": "not_configured",
     "jotformIntake": "not_configured",

@@ -31,7 +31,7 @@
     "Parking / access notes"
   ],
   "connectors": {
-    "githubPages": "deployment_verified",
+    "githubPages": "public_http_verified",
     "googleDriveEvidence": "verified",
     "geminiGeneration": "not_configured",
     "jotformIntake": "not_configured",
@@ -44,7 +44,7 @@
     "requiresManualApproval": true,
     "paidCampaignsAllowed": false
   },
-  "portfolioVerifiedForPublication": false,
+  "portfolioVerifiedForPublication": true,
   "additionalLocales": {
     "de": {
       "intro": "Renovierung, Ausbau, Nachbesserungen und kleinere Reparaturen",

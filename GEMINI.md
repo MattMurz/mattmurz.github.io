@@ -11,6 +11,11 @@ This public file is project guidance for Gemini CLI and other coding assistants 
 - This repository, MattMurz/profito-systems.github.io, is the deployable public GitHub Pages site. Do not create a parallel site or deployment workflow.
 - The former Contech organization repository is a separate historical Miarka development source. Its newer production-specific modifications have to be compared rather than blindly overwritten. Never force-sync between repositories.
 
+## Mission and privacy by design
+
+- Profito Systems aims to make practical tools widely accessible while supporting local resources, people, repair and reuse, reducing unnecessary travel, material waste and avoidable costs. Local service income supports the work; the proximity-based pricing slogan is a business concept, not the whole mission or a guaranteed discount. Language access is not a promise of worldwide service coverage.
+- Prefer processing on the visitor's device and collect only information necessary for the chosen task. Basic measurement and local discovery must not require a new account, identity, precise address or photo upload to a server. Do not add tracking, unnecessary identifiers, password collection or cloud storage. Make optional third-party services and deliberate sharing clear to the visitor.
+
 ## Real capabilities, not implied promises
 
 - Profito describes painting and finishing, repairs, measurement and project scoping. Contact and project enquiry are client-directed. Do not invent prices, availability, credentials, bookings or completed jobs.
@@ -23,7 +28,7 @@ This public file is project guidance for Gemini CLI and other coding assistants 
 
 - Public content may be read and summarized by AI assistants, including Gemini, when the assistant has access to the web.
 - Follow canonical page links; identify which facts come from the website and when they were read.
-- Prepare a short, non-sensitive enquiry brief only at the visitor's request; do not send a message, submit a form, share a photo or make a purchase without explicit human approval.
+- Ask for an approximate area only when needed for local discovery or a requested enquiry; prepare a short, non-sensitive enquiry brief only at the visitor's request; do not send a message, submit a form, share a photo or make a purchase without explicit human approval.
 - Never scrape Google Maps or republish Google business data as Profito-owned inventory.
 - Do not publish private customer data, home addresses, phone numbers, identities, project photographs or unverifiable claims. Commercial gallery photos need separate rights and privacy approval.
 - Never place API keys, tokens, credentials, local machine state, private work logs or personal Drive contents in this repository.

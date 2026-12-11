@@ -121,6 +121,19 @@ try {
     quotePage.on('pageerror', (error) => failures.push(error.message));
     await quotePage.goto(origin + '/__site/index.html');
     assert.equal(await quotePage.locator('#emailQuote').isVisible(), false, 'email action must start hidden');
+    for (const field of ['quoteArea', 'quoteWork', 'quotePriority']) {
+      assert.equal(await quotePage.locator('#' + field).inputValue(), '', field + ' must not inherit example data on direct entry');
+    }
+    assert.match(await quotePage.locator('#plannerEstimateTitle').textContent(), /8 m²/,
+      'the example estimate must still be visible');
+    await quotePage.goto(origin + '/__site/index.html?area=invalid#quote');
+    assert.equal(await quotePage.locator('#quoteWork').inputValue(), '', 'invalid measurement must not prefill a quote');
+    await quotePage.locator('#plannerArea').fill('4');
+    await quotePage.locator('#tilePlannerForm button[type="submit"]').click();
+    assert.match(await quotePage.locator('#quoteWork').inputValue(), /4 m²/,
+      'an explicitly requested estimate still fills the quote');
+    await quotePage.goto(origin + '/__site/index.html');
+
     await quotePage.locator('#quoteName').fill('Ada Example');
     await quotePage.locator('#quotePhone').fill('+44 20 0000 0000');
     await quotePage.locator('#quoteArea').fill('TW3');

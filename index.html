@@ -1049,11 +1049,17 @@
     // A new quote must never silently inherit an older customer's photo measurement.
     // Accept only an explicit current Miarka handoff in this navigation.
     const measuredArea = Number(new URLSearchParams(window.location.search).get('area'));
+    const measuredAreaInput = document.getElementById('plannerArea');
     if (Number.isFinite(measuredArea) && measuredArea > 0) {
-      document.getElementById('plannerArea').value = measuredArea.toFixed(3);
+      measuredAreaInput.value = measuredArea.toFixed(3);
     }
 
-    document.getElementById('tilePlannerForm').requestSubmit();
+    const hasValidMeasurement = Number.isFinite(measuredArea) && measuredArea > 0 &&
+      measuredAreaInput.checkValidity();
+    if (!hasValidMeasurement) measuredAreaInput.value = measuredAreaInput.defaultValue;
+
+    // The example estimate is a preview, not the customer's quote request.
+    renderPlannerEstimate(hasValidMeasurement);
   </script>
 
   <script src="./feedback-widget.js" defer></script>

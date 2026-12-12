@@ -3,7 +3,7 @@
   'use strict';
   const words = {
     en: {
-      navHome:'Home',navMeasure:'Photo Measure',navExplore:'Explore local',language:'Language',browserTranslateTip:'Need another language? Use your browser’s Translate page feature.',
+      navHome:'Home',navMeasure:'Miarka',navExplore:'Explore local',language:'Language',browserTranslateTip:'Need another language? Use your browser’s Translate page feature.',
       eyebrow:'Community discovery · public beta',headline:'Find what matters near you.',
       lead:'Local tradespeople, makers, independent shops, farm shops and neighbourhood initiatives. Search real places using an established map — and help shape what Profito builds next.',
       badgeFree:'Free to explore',badgeOpen:'No account needed',badgePrivate:'No hidden tracking',
@@ -62,7 +62,7 @@
     },
     de: {
       "navHome": "Startseite",
-      "navMeasure": "Fotomessung",
+      "navMeasure": "Miarka",
       "navExplore": "Lokal entdecken",
       "language": "Sprache",
       "browserTranslateTip": "Eine andere Sprache? Verwenden Sie die Übersetzungsfunktion Ihres Browsers.",
@@ -113,7 +113,7 @@
     },
     fr: {
       "navHome": "Accueil",
-      "navMeasure": "Mesure photo",
+      "navMeasure": "Miarka",
       "navExplore": "Découvrir à proximité",
       "language": "Langue",
       "browserTranslateTip": "Besoin d’une autre langue ? Utilisez la fonction de traduction de votre navigateur.",
@@ -164,7 +164,7 @@
     },
     es: {
       "navHome": "Inicio",
-      "navMeasure": "Medición por foto",
+      "navMeasure": "Miarka",
       "navExplore": "Explorar cerca de ti",
       "language": "Idioma",
       "browserTranslateTip": "¿Necesitas otro idioma? Usa la función de traducción de tu navegador.",

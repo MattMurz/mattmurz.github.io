@@ -1,7 +1,7 @@
 # PROFITO SYSTEMS — public website and address register
 
 Status: BRAND CONFIRMED; post-rename Pages deployment and independent public HTTP verification passed.
-Updated: 2026-12-09. This file supersedes the historical "MattMurz Works" local-draft publishing note; that old content remains recoverable from Git history.
+Updated: 2026-12-12 (release candidate; production publication remains separate). This file supersedes the historical "MattMurz Works" local-draft publishing note; that old content remains recoverable from Git history.
 
 ## Brand and identities
 
@@ -17,12 +17,18 @@ Updated: 2026-12-09. This file supersedes the historical "MattMurz Works" local-
 ## Current public release
 
 - Current canonical code repository: `MattMurz/profito-systems.github.io`, `main`, repository ID 1228192552. The owner renamed the same repository on 9 December 2026; no new organization or repository is needed.
-- Public routes relative to the verified publishing base: `./`, `./miarka/`, `./local/`. Internal navigation and shared assets must also work under a project Pages path.
+- Public routes relative to the publishing base: `./`, `./miarka/`, `./local/`. The release candidate also integrates the previously reviewed public information guide at `./agents/`; it is not yet a verified live route. Internal navigation and shared assets must also work under a project Pages path.
 - Built-in languages for Home, Photo Measure, Profito Local and feedback: EN, PL, DE, FR, ES. Other languages may use the browser translation feature. Language and supported country selections are passed between modules; no external translation service or automatic upload of photos is required.
-- A quote accepts only a fresh explicit area handoff from Miarka; it must not silently restore a previous customer's measurement.
+- A quote accepts only a fresh explicit area handoff from Miarka or a deliberately requested planner estimate; a direct visit must leave quote fields blank even while displaying the example estimate.
 - Use the existing GitHub Actions **Check Profito site** and **Deploy Profito to GitHub Pages** pipelines.
 - Canonical links, sitemap, robots and the stored marketing source use the URL returned by the successful current Pages deployment. The public HTTP gate has passed, so all five generated marketing offers may include the verified project URL. Manual approval remains mandatory; no ads have been published and paid campaigns remain disabled. Do not print new QR without separate verification.
 - Keep both inquiry forms client-initiated and preserve data privacy. Do not expose TRIADA / FIFTH WORLD / NERVUS, MT5, private Google Drive files, tokens, or customer photos in public deploys.
+
+## Content and gallery consistency
+
+- The public brand covers practical West London services and accessible browser tools for local discovery, measurement and planning. International language access is not a promise of worldwide service coverage. Proximity-based pricing is a concept, not a guaranteed discount.
+- GitHub holds the public release assets. The public gallery manifest records only rank and public asset path; original filenames and private source paths belong outside public content. Matching a file in the public asset pool does not prove image rights or consent to feature it in the gallery.
+- Historical designs and unimplemented features are candidates, not public claims. No live shop, verified directory, payment or booking service is implied.
 
 ## Printed QR, links and redirects — safety gate
 

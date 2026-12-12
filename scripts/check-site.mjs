@@ -9,6 +9,9 @@ const required = Array.of(
   'google0ad6223d442a6e87.html',
   'miarka/index.html',
   'local/index.html',
+  'agents/index.html',
+  'GEMINI.md',
+  'WEBSITE_V2_manifest.csv',
   'local/local.js',
   'local/styles.css',
   'miarka/styles.css',
@@ -36,7 +39,7 @@ if (fs.existsSync(path.join(root, 'CNAME'))) throw new Error('Custom-domain CNAM
 const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
 if (!robots.includes('Sitemap: ' + canonicalUrl + '/sitemap.xml')) throw new Error('robots.txt sitemap URL differs from canonical domain.');
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-for (const canonicalPath of Array.of('/', '/miarka/', '/local/')) {
+for (const canonicalPath of Array.of('/', '/miarka/', '/local/', '/agents/')) {
   if (!sitemap.includes('<loc>' + canonicalUrl + canonicalPath + '</loc>')) throw new Error('Missing canonical sitemap URL: ' + canonicalPath);
 }
 const marketing = JSON.parse(fs.readFileSync(path.join(root, 'marketing/source/marketing-pack.json'), 'utf8'));
@@ -59,7 +62,7 @@ for (const relativePath of Array.of(
   new vm.Script(fs.readFileSync(path.join(root, relativePath), 'utf8'), { filename: relativePath });
 }
 
-for (const htmlPath of Array.of('index.html', 'miarka/index.html', 'local/index.html')) {
+for (const htmlPath of Array.of('index.html', 'miarka/index.html', 'local/index.html', 'agents/index.html')) {
   const absoluteHtmlPath = path.join(root, htmlPath);
   const html = fs.readFileSync(absoluteHtmlPath, 'utf8');
   const references = Array.from(html.matchAll(/(?:src|href)="([^"]+)"/g), (match) => match[1]);
@@ -75,6 +78,17 @@ for (const htmlPath of Array.of('index.html', 'miarka/index.html', 'local/index.
   }
 }
 
+const galleryManifest = fs.readFileSync(path.join(root, 'WEBSITE_V2_manifest.csv'), 'utf8').trim().split(/\r?\n/);
+if (galleryManifest.shift() !== '"rank","asset"') throw new Error('Public gallery manifest must contain public identifiers only.');
+const galleryFiles = galleryManifest.map((row) => {
+  const match = row.match(/^"(\d+)","(assets\/work_\d{3}\.jpg)"$/);
+  if (!match || !fs.existsSync(path.join(root, match[2]))) throw new Error('Invalid public gallery manifest entry.');
+  return match[2];
+});
+const actualGallery = fs.readdirSync(path.join(root, 'assets')).filter(name => /^work_\d{3}\.jpg$/.test(name)).map(name => 'assets/' + name).sort();
+if (new Set(galleryFiles).size !== galleryFiles.length || galleryFiles.sort().join('\n') !== actualGallery.join('\n')) throw new Error('Gallery manifest and tracked assets differ.');
+const agentHtml = fs.readFileSync(path.join(root, 'agents/index.html'), 'utf8');
+if (!agentHtml.includes('rel="canonical" href="' + canonicalUrl + '/agents/"')) throw new Error('Public guide canonical URL is inconsistent.');
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 const miarkaBrandHtml = fs.readFileSync(path.join(root, 'miarka/index.html'), 'utf8');

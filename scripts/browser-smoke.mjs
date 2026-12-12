@@ -44,7 +44,10 @@ try {
     polishPage.on('pageerror', (error) => failures.push(error.message));
     await polishPage.goto(origin + '/__site/index.html');
     assert.equal(await polishPage.locator('html').getAttribute('lang'), 'pl');
-    assert.equal(await polishPage.locator('[data-i18n="nav_planner"]').textContent(), 'Zaplanuj projekt');
+    assert.equal(await polishPage.locator('[data-i18n="nav_planner"]').textContent(), 'Miarka i wycena');
+    assert.equal(await polishPage.locator('header nav a').count(), 3);
+    assert.equal(await polishPage.locator('.hero-actions a[data-i18n="nav_miarka"]').textContent(), 'Miarka');
+    assert.equal(await polishPage.locator('.hero-actions a[data-i18n="nav_miarka"]').getAttribute('href'), './miarka/?lang=pl&country=GB');
     assert.equal(await polishPage.locator('[data-lang="pl"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await polishPage.locator('[data-lang="fr"]').count(), 1);
     assert.equal(await polishPage.locator('#supplierCountry').inputValue(), 'GB', 'timezone should keep a Polish-language visitor in the UK market');
